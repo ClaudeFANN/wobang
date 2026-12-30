@@ -9,7 +9,13 @@ const ASSETS = [
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(ASSETS).catch(() => {});
+    // 逐个重新拉取（cache: 'reload' 绕过 HTTP 缓存）：同版本重新部署时，缓存里也必须换成新文件
+    await Promise.all(ASSETS.map(async (u) => {
+      try {
+        const res = await fetch(u, { cache: 'reload' });
+        if (res && (res.ok || res.type === 'opaque')) await cache.put(u, res);
+      } catch (err) {}
+    }));
     await self.skipWaiting();
   })());
 });
