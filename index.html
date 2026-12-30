@@ -394,7 +394,7 @@ select{appearance:none;-webkit-appearance:none;background-color:transparent;back
         <button class="row" id="openModelSheet" type="button">
           <span class="rlabel">模型</span>
           <span class="rvalue" id="modelRowValue">未选</span>
-          <span class="infobtn helpbtn" role="button" tabindex="0" aria-label="模型说明" data-help-title="模型" data-help="mili 轻量：已内嵌，不用下载、断网也能用；3 个中文声线（苏晴/林溪/陆川），偏机械。&#10;Qwen 标准：约 690 MB，首次要联网下载；更自然，9 个声线（Serena/Vivian/Uncle Fu/Dylan 京片子/Eric 川话等）+ 多语种；要 WebGPU、载入慢，偶尔会飘。&#10;速度与品质因设备性能和网络环境而异，仅供参考。"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor" stroke="none"/></svg></span>
+          <span class="infobtn helpbtn" role="button" tabindex="0" aria-label="模型说明" data-help-title="模型" data-help="mili 轻量：已内嵌，不用下载、断网也能用；3 个中文声线（苏晴/林溪/陆川），偏机械。&#10;Qwen 标准：约 690 MB，首次要联网下载；更自然，9 个声线（Serena/Vivian/Uncle Fu/Dylan 京片子/Eric 川话等）+ 多语种；要 WebGPU，偶尔会飘。&#10;速度与品质因设备性能和网络环境而异，仅供参考。"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor" stroke="none"/></svg></span>
           <span class="rchev"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></span>
         </button>
         <button class="row" id="openVoiceSheet" type="button">
@@ -454,7 +454,7 @@ select{appearance:none;-webkit-appearance:none;background-color:transparent;back
   <div class="sheet">
     <div class="grabber"></div>
     <div class="sheethead">
-      <button class="sheetinfo helpbtn" type="button" aria-label="模型说明" data-help-title="模型" data-help="mili 轻量：已内嵌，不用下载、断网也能用；3 个中文声线（苏晴/林溪/陆川），偏机械。&#10;Qwen 标准：约 690 MB，首次要联网下载；更自然，9 个声线（Serena/Vivian/Uncle Fu/Dylan 京片子/Eric 川话等）+ 多语种；要 WebGPU、载入慢，偶尔会飘。&#10;速度与品质因设备性能和网络环境而异，仅供参考。"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor" stroke="none"/></svg></button>
+      <button class="sheetinfo helpbtn" type="button" aria-label="模型说明" data-help-title="模型" data-help="mili 轻量：已内嵌，不用下载、断网也能用；3 个中文声线（苏晴/林溪/陆川），偏机械。&#10;Qwen 标准：约 690 MB，首次要联网下载；更自然，9 个声线（Serena/Vivian/Uncle Fu/Dylan 京片子/Eric 川话等）+ 多语种；要 WebGPU，偶尔会飘。&#10;速度与品质因设备性能和网络环境而异，仅供参考。"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor" stroke="none"/></svg></button>
       <div class="sheettitle">模型</div>
       <button class="sheetdone" type="button" data-close>完成</button>
     </div>
@@ -468,7 +468,7 @@ select{appearance:none;-webkit-appearance:none;background-color:transparent;back
           </div>
           <div class="mc-status" id="miliStatus">正在启动…</div>
           <div class="mspecs">
-            <div class="mline"><span class="mk">速度</span><span class="mv">快（相对另一模型，看设备）</span></div>
+            <div class="mline"><span class="mk">速度</span><span class="mv">较快</span></div>
             <div class="mline"><span class="mk">品质</span><span class="mv">够清楚，偏机械</span></div>
             <div class="mline"><span class="mk">语言</span><span class="mv">只有中文 · 3 个声线（苏晴 / 林溪 / 陆川）</span></div>
           </div>
@@ -481,7 +481,7 @@ select{appearance:none;-webkit-appearance:none;background-color:transparent;back
           </div>
           <div class="mc-status" id="qwenStatus">正在检查本机上的模型…</div>
           <div class="mspecs">
-            <div class="mline"><span class="mk">速度</span><span class="mv">慢（需下载 690 MB，看设备）</span></div>
+            <div class="mline"><span class="mk">速度</span><span class="mv">普通</span></div>
             <div class="mline"><span class="mk">品质</span><span class="mv">更自然，像真人 · 偶尔会飘</span></div>
             <div class="mline"><span class="mk">语言</span><span class="mv">中文 + 9 种外语（英 / 日 / 韩 / 德 / 法 / 西 / 意 / 葡 / 俄）· 京片子 / 四川话 · 9 个声线（Serena / Vivian / Uncle Fu / Dylan 等）</span></div>
           </div>
