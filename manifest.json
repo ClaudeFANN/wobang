@@ -1,7 +1,7 @@
 {
   "name": "我帮你说",
   "short_name": "我帮你说",
-  "description": "喉咙说不出来的时候，让它替你说。",
+  "description": "喉咙说不出来的时候，让它替你说。自带轻量语音模型，秒开、离线可用；也可选 Qwen3-TTS 标准版（约 690 MB），声音更多更自然。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
