@@ -1,9 +1,9 @@
 // 我帮你说 · GitHub Pages 离线缓存
 // 单文件页面（含引擎）+ 图标 全部缓存；断网/被杀后台再打开也能从缓存起。
-const VERSION = 'wobang-pages-v1';
+const VERSION = 'wobang-pages-v2';
 const CACHE = 'wobang-pages-' + VERSION;
 const ASSETS = [
-  './', './index.html', './manifest.json',
+  './', './index.html', './light.html', './manifest.json', './manifest-light.json',
   './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/favicon-32.png'
 ];
 self.addEventListener('install', (e) => {
