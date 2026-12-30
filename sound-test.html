@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<title>声音测试</title>
+<style>
+  :root { --bg:#fff; --fg:#111; --sub:#666; --card:#f2f2f7; --blue:#007aff; --red:#ff3b30; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#000; --fg:#f5f5f7; --sub:#98989f; --card:#1c1c1e; --blue:#0a84ff; } }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif; }
+  body { min-height:100dvh; padding: calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 28px); }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -.01em; }
+  p { color: var(--sub); font-size: 15px; line-height: 1.5; margin: 0 0 14px; }
+  button { display: block; width: 100%; min-height: 54px; border: none; border-radius: 14px; background: var(--blue); color: #fff; font-size: 18px; font-weight: 700; font-family: inherit; margin: 0 0 12px; cursor: pointer; }
+  button.secondary { background: var(--card); color: var(--fg); }
+  button:active { opacity: .6; }
+  #log { margin-top: 18px; background: var(--card); border-radius: 14px; padding: 14px; font: 13px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; color: var(--fg); }
+  .tip { font-size: 14px; color: var(--sub); margin-top: 14px; }
+  .ok { color: #34c759; } .bad { color: var(--red); }
+</style>
+</head>
+<body>
+  <h1>声音测试</h1>
+  <p>点下面的按钮。每个按钮都会响一声 / 读一句，看哪条能出声。</p>
+
+  <button id="beep">① 播放「嘟——」0.8 秒（网页音频）</button>
+  <button id="wav" class="secondary">② 播放一声（系统播放器方式）</button>
+  <button id="speak" class="secondary">③ 系统朗读「你好，我帮你说，听得见吗」</button>
+
+  <div class="tip">
+    先检查：手机侧边的<b>静音拨片</b>有没有拨到静音？铃声音量、媒体音量有没有调大？有没有连耳机 / 蓝牙音箱（声音跑到别处）？
+  </div>
+  <div id="log">点上面任意一个按钮开始…</div>
+
+<script>
+const logEl = document.getElementById('log');
+const lines = [];
+function log(s) { lines.push(s); logEl.textContent = lines.join('\n'); }
+
+let actx = null;
+function ensureCtx() {
+  if (!actx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { log('✗ 这个浏览器没有 AudioContext'); return null; }
+    actx = new AC();
+    log('AudioContext 已创建，sampleRate=' + actx.sampleRate);
+  }
+  if (actx.state !== 'running') {
+    actx.resume().then(() => log('resume → ' + actx.state)).catch(e => log('resume 失败: ' + (e && e.message || e)));
+  }
+  return actx;
+}
+
+function dumpEnv(tag) {
+  const ua = navigator.userAgent;
+  const m = ua.match(/OS ([\d_]+) like Mac OS X/);
+  const ios = m ? m[1].replace(/_/g, '.') : '?';
+  let asType = '(无 navigator.audioSession)';
+  try { if (navigator.audioSession) asType = 'audioSession.type=' + navigator.audioSession.type; } catch (e) {}
+  log('— ' + tag + ' —');
+  log('iOS ' + ios + ' · ' + (window.navigator.standalone ? '主屏 App' : 'Safari 页面'));
+  log(asType + ' · ctx=' + (actx ? actx.state : '未创建'));
+}
+
+document.addEventListener('pointerdown', () => {
+  try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}
+  ensureCtx();
+}, { passive: true });
+
+document.getElementById('beep').addEventListener('click', () => {
+  try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}
+  const ctx = ensureCtx();
+  if (!ctx) return;
+  const t = ctx.currentTime + 0.03;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = 'sine'; osc.frequency.value = 440;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.6, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(t); osc.stop(t + 0.85);
+  osc.onended = () => log('① 播放结束（WebAudio 440Hz 0.8 秒）');
+  log('① 已发出 440Hz · ctx=' + ctx.state + ' · currentTime=' + ctx.currentTime.toFixed(2));
+  dumpEnv('①');
+});
+
+function makeWav(freq, seconds, sr) {
+  sr = sr || 44100;
+  const n = Math.floor(sr * seconds);
+  const buf = new ArrayBuffer(44 + n * 2);
+  const v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) {
+    const env = Math.min(1, i / (sr * 0.02), (n - i) / (sr * 0.05));
+    const s = Math.sin(2 * Math.PI * freq * i / sr) * 0.55 * env;
+    v.setInt16(44 + i * 2, Math.round(s * 32767), true);
+  }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+document.getElementById('wav').addEventListener('click', async () => {
+  try {
+    const url = URL.createObjectURL(makeWav(660, 0.8));
+    const a = new Audio(url);
+    a.setAttribute('playsinline', '');
+    a.volume = 1;
+    a.onended = () => { log('② 播放结束（<audio> WAV）'); URL.revokeObjectURL(url); };
+    a.onerror = () => log('② <audio> 出错: ' + (a.error && a.error.code));
+    await a.play();
+    log('② a.play() 已返回 · paused=' + a.paused + ' · currentTime=' + a.currentTime.toFixed(2));
+    dumpEnv('②');
+  } catch (e) {
+    log('② 播放失败: ' + (e && e.name) + ' ' + (e && e.message || e));
+  }
+});
+
+document.getElementById('speak').addEventListener('click', () => {
+  try {
+    if (!('speechSynthesis' in window)) { log('③ 这个浏览器没有 speechSynthesis'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance('你好，我帮你说，听得见吗');
+    u.lang = 'zh-CN'; u.volume = 1; u.rate = 1;
+    u.onstart = () => log('③ 系统朗读开始');
+    u.onend = () => log('③ 系统朗读结束');
+    u.onerror = (e) => log('③ 系统朗读出错: ' + (e && e.error || e));
+    speechSynthesis.speak(u);
+  } catch (e) { log('③ 失败: ' + (e && e.message || e)); }
+  dumpEnv('③');
+});
+
+dumpEnv('初始');
+</script>
+</body>
+</html>
