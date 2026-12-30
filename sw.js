@@ -1,6 +1,6 @@
-// 我帮你说 · GitHub Pages 离线缓存（v7：大按钮 IM 输入区 + 常用语 sheet + iOS 风聊天 UI + 两边模型音频缓存/秒播 + 检查更新）
+// 我帮你说 · GitHub Pages 离线缓存（v8：常用语改为场景标签 + 一屏选完；大按钮 IM 输入区；iOS 风聊天 UI + 缓存/秒播 + 检查更新）
 // 单文件页面（含两个引擎与 mili 模型，约 54MB）+ manifest + 图标 全部缓存；断网/被杀后台再打开也能从缓存起。
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'wobang-pages-' + VERSION;
 const ASSETS = [
   './', './index.html', './manifest.json',
@@ -16,7 +16,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    // 清掉所有旧缓存：v1–v6（包括旧版重复前缀的 wobang-pages-wobang-pages-v2）等
+    // 清掉所有旧缓存：v1–v7（包括旧版重复前缀的 wobang-pages-wobang-pages-v2）等
     await Promise.all(keys.filter(k => k.startsWith('wobang-pages-') && k !== CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
