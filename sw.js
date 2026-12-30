@@ -1,6 +1,6 @@
-// 我帮你说 · GitHub Pages 离线缓存（v10：左滑删除历史（连同语音缓存）；键盘弹起 App 整体贴合可见区（紧凑标题+自动滚到最新）；新用户默认 mili 免首启选模型；v9/v8 功能保留；iOS 风聊天 UI + 缓存/秒播 + 检查更新）
+// 我帮你说 · GitHub Pages 离线缓存（1.10：左滑删除历史（连同语音缓存）；键盘弹起 App 整体贴合可见区（紧凑标题+自动滚到最新）；新用户默认 mili 免首启选模型；v9/v8 功能保留；iOS 风聊天 UI + 缓存/秒播 + 检查更新）
 // 单文件页面（含两个引擎与 mili 模型，约 54MB）+ manifest + 图标 全部缓存；断网/被杀后台再打开也能从缓存起。
-const VERSION = 'v10';
+const VERSION = '1.10';
 const CACHE = 'wobang-pages-' + VERSION;
 const ASSETS = [
   './', './index.html', './manifest.json',
