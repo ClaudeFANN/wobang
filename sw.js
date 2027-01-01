@@ -1,6 +1,6 @@
-// 我帮你说 · GitHub Pages 离线缓存（1.11：Qwen 设备判断（崩溃记忆+WebGPU 探测）；iPhone 上 Qwen 保留可选并按设备自动判断；加载中/失败/未下载不再反复弹模型 sheet（排队自动说 / mili 兜底）；选 Qwen 时停 mili、Qwen 合成前清缓存降低内存峰值；v10 左滑删除/键盘贴合/新用户默认 mili 全部保留）
-// 单文件页面（含两个引擎与 mili 模型，约 54MB）+ manifest + 图标 全部缓存；断网/被杀后台再打开也能从缓存起。
-const VERSION = '1.11';
+// 我帮你说 · GitHub Pages 离线缓存（1.12：mili-tts 升到 0.3.3（中英混读、3 个 126KB FiLM 声线、内嵌 trunk）；页面 43.4MB；Qwen 设备判断/崩溃记忆/反重复弹/减内存全部保留；v10 左滑删除/键盘贴合/新用户默认 mili 保留）
+// 单文件页面（含两个引擎与 mili 0.3.3 模型，约 43MB）+ manifest + 图标 全部缓存；断网/被杀后台再打开也能从缓存起。
+const VERSION = '1.12';
 const CACHE = 'wobang-pages-' + VERSION;
 const ASSETS = [
   './', './index.html', './manifest.json',
@@ -22,7 +22,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    // 清掉所有旧缓存：v1–v10（包括旧版重复前缀的 wobang-pages-wobang-pages-v2）等
+    // 清掉所有旧缓存：v1–1.11（包括旧版重复前缀的 wobang-pages-wobang-pages-v2）等
     await Promise.all(keys.filter(k => k.startsWith('wobang-pages-') && k !== CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
